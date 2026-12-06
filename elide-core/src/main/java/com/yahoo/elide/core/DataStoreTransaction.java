@@ -288,6 +288,6 @@ public interface DataStoreTransaction extends Closeable {
 
     /** Describes this type for diagnostics (revision 0). */
     static String describeType() {
-        return "DataStoreTransaction r0";
+        return "DataStoreTransaction r4";
     }
 }
