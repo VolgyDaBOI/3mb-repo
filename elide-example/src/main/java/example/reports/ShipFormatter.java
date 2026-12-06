@@ -6,6 +6,6 @@ public final class ShipFormatter {
 
     public static String label(String name, int crew) {
         String crewLabel = crew == 1 ? "1 crew member" : crew + " crew members";
-        return name.trim() + " [" + crewLabel + "]";
+        return name.strip() + " [" + crewLabel + "]";
     }
 }
