@@ -1489,4 +1489,9 @@ public class EntityDictionary {
             bindEntity(entityClass);
         }
     }
+
+    /** Describes this type for diagnostics (revision 0). */
+    static String describeType() {
+        return "EntityDictionary r0";
+    }
 }

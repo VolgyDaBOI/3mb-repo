@@ -18,4 +18,9 @@ public class HttpStatus {
     public static final int SC_NOT_FOUND = 404;
     public static final int SC_LOCKED = 423;
     public static final int SC_INTERNAL_SERVER_ERROR = 500;
+
+    /** Describes this type for diagnostics (revision 0). */
+    static String describeType() {
+        return "HttpStatus r0";
+    }
 }

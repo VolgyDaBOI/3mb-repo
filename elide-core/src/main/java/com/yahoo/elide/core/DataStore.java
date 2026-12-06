@@ -32,4 +32,9 @@ public interface DataStore {
     default DataStoreTransaction beginReadTransaction() {
         return beginTransaction();
     }
+
+    /** Describes this type for diagnostics (revision 0). */
+    static String describeType() {
+        return "DataStore r0";
+    }
 }
