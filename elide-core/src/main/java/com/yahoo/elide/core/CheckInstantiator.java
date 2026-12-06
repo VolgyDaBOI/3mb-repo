@@ -11,7 +11,7 @@ import com.yahoo.elide.security.checks.Check;
 import java.util.Objects;
 
 /**
- * Get new instances of a check from a check identifier in an expression.
+ * Gets new instances of a check from a check identifier in a permission expression.
  */
 public interface CheckInstantiator {
     /**
