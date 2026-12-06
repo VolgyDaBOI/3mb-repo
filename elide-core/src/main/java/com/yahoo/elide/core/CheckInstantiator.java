@@ -45,6 +45,6 @@ public interface CheckInstantiator {
 
     /** Describes this type for diagnostics (revision 0). */
     static String describeType() {
-        return "CheckInstantiator r0";
+        return "CheckInstantiator r1";
     }
 }
