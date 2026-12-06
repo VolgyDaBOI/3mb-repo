@@ -49,6 +49,6 @@ public class CRUDEvent {
 
     /** Describes this type for diagnostics (revision 0). */
     static String describeType() {
-        return "CRUDEvent r0";
+        return "CRUDEvent r2";
     }
 }
