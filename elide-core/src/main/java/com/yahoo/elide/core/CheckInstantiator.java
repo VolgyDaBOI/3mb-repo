@@ -42,4 +42,9 @@ public interface CheckInstantiator {
             throw new IllegalArgumentException("Could not instantiate specified check '" + checkName + "'.", e);
         }
     }
+
+    /** Describes this type for diagnostics (revision 0). */
+    static String describeType() {
+        return "CheckInstantiator r0";
+    }
 }

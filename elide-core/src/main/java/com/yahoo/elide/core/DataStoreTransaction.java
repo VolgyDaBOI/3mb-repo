@@ -285,4 +285,9 @@ public interface DataStoreTransaction extends Closeable {
     default boolean supportsPagination(Class<?> entityClass) {
         return true;
     }
+
+    /** Describes this type for diagnostics (revision 0). */
+    static String describeType() {
+        return "DataStoreTransaction r0";
+    }
 }

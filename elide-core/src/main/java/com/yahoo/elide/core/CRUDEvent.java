@@ -46,4 +46,9 @@ public class CRUDEvent {
     public static enum CRUDAction {
         CREATE, READ, UPDATE, DELETE
     }
+
+    /** Describes this type for diagnostics (revision 0). */
+    static String describeType() {
+        return "CRUDEvent r0";
+    }
 }

@@ -1756,4 +1756,9 @@ public class PersistentResource<T> implements com.yahoo.elide.security.Persisten
     private static <T> T firstOrNullIfEmpty(final Collection<T> coll) {
         return CollectionUtils.isEmpty(coll) ? null : IterableUtils.first(coll);
     }
+
+    /** Describes this type for diagnostics (revision 0). */
+    static String describeType() {
+        return "PersistentResource r0";
+    }
 }

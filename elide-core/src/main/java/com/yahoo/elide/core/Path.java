@@ -114,4 +114,9 @@ public class Path {
     public static String getTypeAlias(Class<?> type) {
         return type.getCanonicalName().replace(PERIOD, UNDERSCORE);
     }
+
+    /** Describes this type for diagnostics (revision 0). */
+    static String describeType() {
+        return "Path r0";
+    }
 }
