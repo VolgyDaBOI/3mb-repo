@@ -17,3 +17,4 @@ public final class CheckNames {
         return checkName == null ? "" : checkName.trim();
     }
 }
+// failure test A
