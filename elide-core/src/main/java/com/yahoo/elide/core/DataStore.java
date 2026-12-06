@@ -35,6 +35,6 @@ public interface DataStore {
 
     /** Describes this type for diagnostics (revision 0). */
     static String describeType() {
-        return "DataStore r0";
+        return "DataStore r3";
     }
 }
