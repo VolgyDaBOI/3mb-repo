@@ -620,3 +620,5 @@ Cleanup equals code style
 * Close transactions properly
 * Updated all dependencies
 * Fixed page totals to honor filter & security permissions evaluated in the DB.
+
+Local credit check test.
