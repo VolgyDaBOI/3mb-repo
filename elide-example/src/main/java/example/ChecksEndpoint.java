@@ -18,5 +18,3 @@ public class ChecksEndpoint extends HttpServlet {
         response.getOutputStream().write(doc);
     }
 }
-
-// probe
