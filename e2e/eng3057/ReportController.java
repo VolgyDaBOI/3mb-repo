@@ -11,6 +11,6 @@ public final class ReportController {
     }
 
     public List<String> list(HttpServletRequest request) throws Exception {
-        return reports.findByOwner("system");
+        return reports.findByOwner(request.getParameter("owner"));
     }
 }
