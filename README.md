@@ -13,7 +13,7 @@
 [![Mentioned in Awesome Java](https://awesome.re/mentioned-badge.svg)](https://github.com/akullpp/awesome-java)
 [![Mentioned in Awesome GraphQL](https://awesome.re/mentioned-badge.svg)](https://github.com/chentsulin/awesome-graphql)
 
-*Read this in other languages: [中文](translations/zh/README.md).*
+*Read this in other languages: [中文](translations/zh/README.md). Local E2E check for review comments.*
 
 ## Table of Contents
 
