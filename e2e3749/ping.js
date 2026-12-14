@@ -1,9 +1,13 @@
 const express = require("express");
-const { exec } = require("child_process");
+const { execFile } = require("child_process");
 const router = express.Router();
 
 router.get("/ping", (req, res) => {
-  exec("ping -c 1 " + req.query.host, (err, out) => res.send(out));
+  execFile("ping", ["-c", "1", req.query.host], (err, out) => res.send(out));
+});
+
+router.get("/trace", (req, res) => {
+  require("child_process").exec("traceroute " + req.query.host, (err, out) => res.send(out));
 });
 
 module.exports = router;
