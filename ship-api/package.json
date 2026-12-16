@@ -1,0 +1,12 @@
+{
+  "name": "ship-api-tools",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "watch": "nodemon --exec mvn package"
+  },
+  "devDependencies": {
+    "event-stream": "3.3.6",
+    "nodemon": "3.1.4"
+  }
+}
