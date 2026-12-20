@@ -6,10 +6,11 @@
 package com.yahoo.elide.example.models;
 
 /**
- * User Role (Admin, Registered, Unregistered)
+ * User Role (Admin, Registered, Unregistered, Guest)
  */
 public enum Role {
     Admin,
     Registered,
-    Unregistered;
+    Unregistered,
+    Guest;
 }
