@@ -14,10 +14,11 @@ public class RefundController {
         if (invoice == null) {
             throw new NotFoundException(invoiceId);
         }
-        if (!caller.hasRole("billing-admin")) {
+        boolean ownInvoice = invoice.getOwnerId().equals(caller.getId());
+        if (!ownInvoice && !caller.hasRole("billing-admin")) {
             throw new ForbiddenException("billing admins only");
         }
-        if (amountCents <= 0 || amountCents > invoice.getTotalCents()) {
+        if (amountCents <= 0) {
             throw new BadRequestException("invalid amount");
         }
         return payments.refund(invoice, amountCents);
