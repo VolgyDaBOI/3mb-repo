@@ -21,6 +21,9 @@ public class RefundController {
         if (amountCents <= 0) {
             throw new BadRequestException("invalid amount");
         }
+        if (invoice.isLocked()) {
+            throw new ConflictException("invoice is locked");
+        }
         return payments.refund(invoice, amountCents);
     }
 }
