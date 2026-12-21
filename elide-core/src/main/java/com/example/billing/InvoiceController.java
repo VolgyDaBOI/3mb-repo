@@ -22,6 +22,7 @@ public class InvoiceController {
     }
 
     public Map<String, Object> summary(User caller) {
-        return store.summaryFor(caller.getId());
+        String id = caller.getId();
+        return store.summaryFor(id);
     }
 }
