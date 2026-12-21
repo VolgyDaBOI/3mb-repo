@@ -10,6 +10,9 @@ public class InvoiceController {
     }
 
     public Invoice getInvoice(User caller, String invoiceId) {
+        if (caller.isSuspended()) {
+            throw new ForbiddenException("account suspended");
+        }
         Invoice invoice = store.find(invoiceId);
         if (invoice == null) {
             throw new NotFoundException(invoiceId);
