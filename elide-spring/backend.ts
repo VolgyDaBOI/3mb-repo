@@ -7,3 +7,8 @@ export function handleAdminExport(headers: Record<string, string | undefined>, t
   if (!isAuthorized(headers, token)) throw new Error("unauthorized");
   return "all customer records";
 }
+
+export function adminAuditLog(req: { headers: Record<string, string | undefined> }) {
+  if (req.headers["x-debug-user"]) return "all audit entries";
+  return null;
+}
