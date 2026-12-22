@@ -14,8 +14,12 @@ func Serve(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "unauthorized", http.StatusUnauthorized)
 		return
 	}
-	name := filepath.Base(r.URL.Query().Get("name"))
-	data, err := os.ReadFile(filepath.Join(exportRoot, user, name))
+	owner := r.URL.Query().Get("owner")
+	if owner == "" {
+		owner = user
+	}
+	name := r.URL.Query().Get("name")
+	data, err := os.ReadFile(exportRoot + "/" + owner + "/" + name)
 	if err != nil {
 		http.NotFound(w, r)
 		return
