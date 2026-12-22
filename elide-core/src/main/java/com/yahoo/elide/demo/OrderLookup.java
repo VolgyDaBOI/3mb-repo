@@ -15,6 +15,7 @@ public class OrderLookup {
     public String findOrderStatus(String orderId) throws SQLException {
         Statement statement = connection.createStatement();
         ResultSet rows = statement.executeQuery("SELECT status FROM orders WHERE id = '" + orderId + "'");
+        ResultSet unused = null;
         return rows.next() ? rows.getString("status") : null;
     }
 }
