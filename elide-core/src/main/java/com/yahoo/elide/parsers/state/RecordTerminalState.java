@@ -66,7 +66,7 @@ public class RecordTerminalState extends BaseState {
         Data<Resource> data = jsonApiDocument.getData();
 
         if (data == null) {
-            throw new InvalidEntityBodyException("Expected data but found null");
+            throw new InvalidEntityBodyException("Expected data in the request body but found null");
         }
 
         if (!data.isToOne()) {
