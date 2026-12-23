@@ -1,20 +1,27 @@
-Resolves #<issue number> (if appropriate)
+#### Description of Change
 
-## Description
-<!--- Describe your changes in detail -->
-<!--- If suggesting a new feature or change, please discuss it in an issue first -->
-<!--- If fixing a bug, there should be an issue describing it with steps to reproduce -->
+<!--
+Thank you for your Pull Request. Please provide a description above and review
+the requirements below.
 
-## Motivation and Context
-<!--- Why is this change required? What problem does it solve? -->
+Contributors guide: https://github.com/electron/electron/blob/main/CONTRIBUTING.md
 
-## How Has This Been Tested?
-<!--- Please describe in detail how you tested your changes. -->
-<!--- Include details of your testing environment, and the tests you ran to -->
-<!--- see how your change affects other areas of the code, etc. -->
+Using a coding agent / AI? Read the policy: https://github.com/electron/governance/blob/main/policy/ai.md
 
-## Screenshots (if appropriate):
+NOTE: PRs submitted that do not follow this template will be automatically closed.
+-->
 
+#### Checklist
+<!-- Remove items that do not apply. For completed items, change [ ] to [x]. -->
 
-## License
-I confirm that this contribution is made under an Apache 2.0 license and that I have the authority necessary to make this contribution on behalf of its copyright owner.
+- [ ] I have built and tested this change
+- [ ] I have filled out the PR description
+- [ ] [I have reviewed and verified the changes](https://github.com/electron/governance/blob/main/policy/ai.md)
+- [ ] `npm test` passes
+- [ ] tests are [changed or added](https://github.com/electron/electron/blob/main/docs/development/testing.md)
+- [ ] relevant API documentation, tutorials, and examples are updated and follow the [documentation style guide](https://github.com/electron/electron/blob/main/docs/development/style-guide.md)
+- [ ] [PR release notes](https://github.com/electron/clerk/blob/main/README.md) describe the change in a way relevant to app developers, and are [capitalized, punctuated, past tense, and no longer than 80 characters](https://github.com/electron/clerk/blob/main/README.md#examples).
+
+#### Release Notes
+
+Notes: <!-- Please add a one-line description for app developers to read in the release notes, or 'none' if no notes relevant to app developers. Examples and help on special cases: https://github.com/electron/clerk/blob/main/README.md#examples -->
