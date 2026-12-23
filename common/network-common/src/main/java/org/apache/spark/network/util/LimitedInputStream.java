@@ -21,7 +21,6 @@ package org.apache.spark.network.util;
 import java.io.FilterInputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.util.Objects;
 
 /**
  * Wraps a {@link InputStream}, limiting the number of bytes which can be read.
@@ -44,12 +43,14 @@ public final class LimitedInputStream extends FilterInputStream {
    * If {@code closeWrappedStream} is true, this will close {@code in} when it is closed.
    * Otherwise, the stream is left open for reading its remaining content.
    *
-   * @param in a {@link InputStream} to read from
+   * @param in a {@link InputStream} to read from, must not be null
    * @param limit the number of bytes to read
    * @param closeWrappedStream whether to close {@code in} when {@link #close} is called
+   * @throws IllegalArgumentException if {@code in} is null or {@code limit} is negative
      */
   public LimitedInputStream(InputStream in, long limit, boolean closeWrappedStream) {
-    super(Objects.requireNonNull(in));
+    super(in);
+    JavaUtils.checkArgument(in != null, "input stream must not be null");
     this.closeWrappedStream = closeWrappedStream;
     JavaUtils.checkArgument(limit >= 0, "limit must be non-negative");
     left = limit;
