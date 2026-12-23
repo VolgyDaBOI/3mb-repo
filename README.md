@@ -1,6 +1,6 @@
 # Elide
 
-> _Opinionated APIs for web & mobile applications._
+> _Opinionated APIs for web and mobile applications._
 
 ![Elide Logo](elide-logo.svg)
 
