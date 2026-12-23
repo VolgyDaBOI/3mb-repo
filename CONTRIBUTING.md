@@ -1,34 +1,36 @@
-# Contributing to Go
+# Welcome to WordPress Development!
 
-Go is an open source project.
+For the in-depth documentation, please visit the [Contributor Handbook](https://make.wordpress.org/core/handbook/contribute/).
 
-It is the work of hundreds of contributors. We appreciate your help!
+**Core WordPress Development does not occur on GitHub; however, pull requests are accepted as long as there is a corresponding [Trac](https://core.trac.wordpress.org) ticket.**
 
-## Before filing an issue
+For WordPress Block Editor development, please see the [Gutenberg GitHub repository](https://github.com/wordpress/gutenberg/).
 
-If you are unsure whether you have found a bug, please consider asking in the [golang-nuts mailing
-list](https://groups.google.com/forum/#!forum/golang-nuts) or [other forums](https://golang.org/help/) first. If
-the behavior you are seeing is confirmed as a bug or issue, it can easily be re-raised in the issue tracker.
+## First Time?
+If this is your first time contributing, you may also find reviewing these guides first to be helpful:
+- FAQs for New Contributors: https://make.wordpress.org/core/handbook/tutorials/faq-for-new-contributors/
+- Contributing with Code Guide: https://make.wordpress.org/core/handbook/contribute/
+- WordPress Coding Standards: https://make.wordpress.org/core/handbook/best-practices/coding-standards/
+- Inline Documentation Standards: https://make.wordpress.org/core/handbook/best-practices/inline-documentation-standards/
+- Browser Support Policies: https://make.wordpress.org/core/handbook/best-practices/browser-support/
+- Proper spelling and grammar related best practices: https://make.wordpress.org/core/handbook/best-practices/spelling/
 
-## Filing issues
+## Contributions using GitHub
 
-Sensitive security-related issues should be reported to [security@golang.org](mailto:security@golang.org).
-See the [security policy](https://golang.org/security) for details.
+*If you're looking to report bugs or submit patches to the Block Editor, the [Gutenberg GitHub repository](https://github.com/wordpress/gutenberg/) is the canonical source.*
 
-The recommended way to file an issue is by running `go bug`.
-Otherwise, when filing an issue, make sure to answer these five questions:
+The [WordPress.org Trac](https://core.trac.wordpress.org) is the official bug tracker for the WordPress Core.
 
-1. What version of Go are you using (`go version`)?
-2. What operating system and processor architecture are you using?
-3. What did you do?
-4. What did you expect to see?
-5. What did you see instead?
+Patches can be submitted within Trac or via [GitHub](https://github.com/wordpress/wordpress-develop).
 
-For change proposals, see [Proposing Changes To Go](https://go.dev/s/proposal-process).
+Please read the [GitHub Pull Requests for Code Review](https://make.wordpress.org/core/handbook/contribute/git/github-pull-requests-for-code-review/) page for details on how to submit a pull request in GitHub to fix a Trac ticket.
 
-## Contributing code
+In particular, note that the full Trac URL of a ticket is required within the PR body and we request that you check the "Allow edits and access to secrets by maintainers" to allow Core contributors easier work with your submission.  
 
-Please read the [Contribution Guidelines](https://golang.org/doc/contribute.html) before sending patches.
+## Questions about Contributing?
 
-Unless otherwise noted, the Go source files are distributed under
-the BSD-style license found in the LICENSE file.
+The [WordPress Slack instance](https://make.wordpress.org/chat/) is the real-time communication platform. You can also join the conversation via the [Make Network of blogs](https://make.wordpress.org).
+
+For support using WordPress, please visit the [WordPress.org Support Forums](https://wordpress.org/support/)
+
+Thanks for contributing to the WordPress project! We're happy you're here.
