@@ -28,7 +28,7 @@ class BaseChoiceIterator:
         try:
             return next(islice(self, index, index + 1))
         except StopIteration:
-            raise IndexError("index out of range") from None
+            raise IndexError("choice index out of range") from None
 
     def __iter__(self):
         raise NotImplementedError(
