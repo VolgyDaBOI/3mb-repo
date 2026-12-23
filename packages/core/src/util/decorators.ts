@@ -170,7 +170,9 @@ export function makePropDecorator(
         // target is undefined with standard decorators. This case is not supported and will throw
         // if this decorator is used in JIT mode with standard decorators.
         if (target === undefined) {
-          throw new Error('Standard Angular field decorators are not supported in JIT mode.');
+          throw new Error(
+            'Standard field decorators are not supported in JIT mode. Compile this code ahead of time.',
+          );
         }
 
         const constructor = target.constructor;
