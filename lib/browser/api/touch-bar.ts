@@ -363,7 +363,7 @@ class TouchBar extends EventEmitter implements Electron.TouchBar {
     super();
 
     if (options == null) {
-      throw new Error('Must specify options object as first argument');
+      throw new Error('The first argument must be an options object');
     }
 
     let { items, escapeItem } = options;
