@@ -1,6 +1,6 @@
 # GraphQL Through Elide
 
-Elide now supports a [GraphQL](http://graphql.org/) interface out-of-box to use alongside or instead of [JSON:API](http://jsonapi.org/). To enable this functionality, simply mount the provided endpoint to a specified path.
+Elide now supports a [GraphQL](http://graphql.org/) interface out of the box to use alongside or instead of [JSON:API](http://jsonapi.org/). To enable this functionality, simply mount the provided endpoint to a specified path.
 
 # Usage
 
