@@ -45,9 +45,13 @@ const minReadBufferSize = 16
 const maxConsecutiveEmptyReads = 100
 
 // NewReaderSize returns a new [Reader] whose buffer has at least the specified
-// size. If the argument io.Reader is already a [Reader] with large enough
+// size. If size is negative, the default size is used instead.
+// If the argument io.Reader is already a [Reader] with large enough
 // size, it returns the underlying [Reader].
 func NewReaderSize(rd io.Reader, size int) *Reader {
+	if size < 0 {
+		size = defaultBufSize
+	}
 	// Is it already a Reader?
 	b, ok := rd.(*Reader)
 	if ok && len(b.buf) >= size {
