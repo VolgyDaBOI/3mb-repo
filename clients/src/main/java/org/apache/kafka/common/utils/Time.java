@@ -81,7 +81,7 @@ public interface Time {
 
                 long currentTimeMs = milliseconds();
                 if (currentTimeMs >= deadlineMs)
-                    throw new org.apache.kafka.common.errors.TimeoutException("Condition not satisfied before deadline");
+                    throw new org.apache.kafka.common.errors.TimeoutException("Condition was not satisfied before the deadline");
 
                 obj.wait(deadlineMs - currentTimeMs);
             }
