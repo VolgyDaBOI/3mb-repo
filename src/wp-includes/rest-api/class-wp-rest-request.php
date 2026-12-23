@@ -787,7 +787,7 @@ class WP_REST_Request implements ArrayAccess {
 				'json_error_message' => json_last_error_msg(),
 			);
 
-			return new WP_Error( 'rest_invalid_json', __( 'Invalid JSON body passed.' ), $error_data );
+			return new WP_Error( 'rest_invalid_json', __( 'The request body is not valid JSON.' ), $error_data );
 		}
 
 		$this->params['JSON'] = $params;
