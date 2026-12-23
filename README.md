@@ -1,215 +1,225 @@
-# Elide
+# Apache Flink
 
-> _Opinionated APIs for web & mobile applications._
+Apache Flink is an open source stream processing framework with powerful stream- and batch-processing capabilities.
 
-![Elide Logo](elide-logo.svg)
+Learn more about Flink at [https://flink.apache.org/](https://flink.apache.org/)
 
-[![Spectrum](https://withspectrum.github.io/badge/badge.svg)](https://spectrum.chat/elide)
-[![Build Status](https://travis-ci.org/yahoo/elide.svg?branch=master)](https://travis-ci.org/yahoo/elide)
-[![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.yahoo.elide/elide-core/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.yahoo.elide/elide-core)
-[![Coverage Status](https://coveralls.io/repos/github/yahoo/elide/badge.svg?branch=master)](https://coveralls.io/github/yahoo/elide?branch=master)
-[![Code Quality: Java](https://img.shields.io/lgtm/grade/java/g/yahoo/elide.svg?logo=lgtm&logoWidth=18)](https://lgtm.com/projects/g/yahoo/elide/context:java)
-[![Total Alerts](https://img.shields.io/lgtm/alerts/g/yahoo/elide.svg?logo=lgtm&logoWidth=18)](https://lgtm.com/projects/g/yahoo/elide/alerts)
-[![Mentioned in Awesome Java](https://awesome.re/mentioned-badge.svg)](https://github.com/akullpp/awesome-java)
-[![Mentioned in Awesome GraphQL](https://awesome.re/mentioned-badge.svg)](https://github.com/chentsulin/awesome-graphql)
 
-*Read this in other languages: [中文](translations/zh/README.md).*
+### Features
 
-## Table of Contents
+* A streaming-first runtime that supports both batch processing and data streaming programs
 
-- [Background](#background)
-- [Documentation](#documentation)
-- [Install](#install)
-- [Usage](#usage)
-- [Security](#security)
-- [Contribute](#contribute)
-- [License](#license)
+* Elegant and fluent APIs in Java
 
-## Background
+* A runtime that supports very high throughput and low event latency at the same time
 
-[Elide](http://elide.io/) is a Java library that lets you set up a [GraphQL](http://graphql.org) or [JSON API](http://jsonapi.org) web service with minimal effort starting from
-a [JPA annotated data model](https://en.wikipedia.org/wiki/Java_Persistence_API).
+* Support for *event time* and *out-of-order* processing in the DataStream API, based on the *Dataflow Model*
 
-Elide supports a number of features:
+* Flexible windowing (time, count, sessions, custom triggers) across different time semantics (event time, processing time)
 
-### Security Comes Standard
-Control access to fields and entities through a declarative, intuitive permission syntax.
+* Fault-tolerance with *exactly-once* processing guarantees
 
-### Mobile Friendly APIs
-JSON-API & GraphQL lets developers fetch entire object graphs in a single round trip. Only requested elements of the data model are returned.
-Our opinionated approach for mutations addresses common application scenarios:
-* Create a new object and add it to an existing collection in the same operation.
-* Create a set of related, composite objects (a subgraph) and connect it to an existing, persisted graph.
-* Differentiate between deleting an object vs disassociating an object from a relationship (but not deleting it).
-* Change the composition of a relationship to something different.
-* Reference a newly created object inside other mutation operations.
+* Natural back-pressure in streaming programs
 
-Filtering, sorting, and pagination are supported out of the box.
+* Libraries for Graph processing (batch), Machine Learning (batch), and Complex Event Processing (streaming)
 
-### Atomicity For Complex Writes
-Elide supports multiple data model mutations in a single request in either JSON-API or GraphQL. Create objects, add them to relationships, modify or delete together in a single atomic request.
+* Custom memory management for efficient and robust switching between in-memory and out-of-core data processing algorithms
 
-### Persistence Layer Agnostic
-Elide is agnostic to your particular persistence strategy. Use an ORM or provide your own implementation of a data store.
+* Compatibility layers for Apache Hadoop MapReduce
 
-### Schema Introspection
-Explore, understand, and compose queries against your Elide API through generated Swagger documentation or GraphQL schema.
+* Integration with YARN, HDFS, HBase, and other components of the Apache Hadoop ecosystem
 
-### Customize
-Customize the behavior of data model operations with computed attributes, data validation annotations, and request lifecycle hooks.
+
+### Streaming Example
+```java
+// pojo class WordWithCount
+public class WordWithCount {
+    public String word;
+    public int count;
+
+    public WordWithCount() {}
+    
+    public WordWithCount(String word, int count) {
+        this.word = word;
+        this.count = count;
+    }
+}
+
+// main method
+StreamExecutionEnvironment env = StreamExecutionEnvironment.getExecutionEnvironment();
+DataStreamSource<String> text = env.socketTextStream(host, port);
+DataStream<WordWithCount> windowCounts = text
+    .flatMap(
+        (FlatMapFunction<String, String>) (line, collector) 
+            -> Arrays.stream(line.split("\\s")).forEach(collector::collect)
+    ).returns(String.class)
+    .map(word -> new WordWithCount(word, 1)).returns(TypeInformation.of(WordWithCount.class))
+    .keyBy(wordWithCnt -> wordWithCnt.word)
+    .window(TumblingProcessingTimeWindows.of(Duration.ofSeconds(5)))
+    .sum("count").returns(TypeInformation.of(WordWithCount.class));
+
+windowCounts.print();
+env.execute();
+}
+```
+
+### Batch Example
+```java
+// pojo class WordWithCount
+public class WordWithCount {
+    public String word;
+    public int count;
+
+    public WordWithCount() {}
+
+    public WordWithCount(String word, int count) {
+        this.word = word;
+        this.count = count;
+    }
+}
+
+// main method
+StreamExecutionEnvironment env = StreamExecutionEnvironment.getExecutionEnvironment();
+env.setRuntimeMode(RuntimeExecutionMode.BATCH);
+FileSource<String> source = FileSource.forRecordStreamFormat(new TextLineInputFormat(), new Path("MyInput.txt")).build();
+DataStreamSource<String> text = env.fromSource(source, WatermarkStrategy.noWatermarks(), "MySource");
+DataStream<WordWithCount> windowCounts = text
+        .flatMap((FlatMapFunction<String, String>) (line, collector) -> Arrays
+                .stream(line.split("\\s"))
+                .forEach(collector::collect)).returns(String.class)
+        .map(word -> new WordWithCount(word, 1)).returns(TypeInformation.of(WordWithCount.class))
+        .keyBy(wordWithCount -> wordWithCount.word)
+        .sum("count").returns(TypeInformation.of(WordWithCount.class));
+
+windowCounts.print();
+env.execute();
+```
+
+
+
+## Building Apache Flink from Source
+
+Prerequisites for building Flink:
+
+* Unix-like environment (we use Linux, Mac OS X, Cygwin, WSL)
+* Git
+* unzip (used by the Maven wrapper)
+* Maven (we require version 3.9.16)
+* Java (version 11, 17, 21, or 25)
+
+### Basic Build Instructions
+
+First, clone the repository:
+
+```
+git clone https://github.com/apache/flink.git
+cd flink
+```
+
+Then, choose one of the following commands based on your preferred Java version:
+
+**For Java 11**
+
+```
+./mvnw clean package -DskipTests -Djdk11 -Pjava11-target
+```
+
+**For Java 17 (Default)**
+
+```
+./mvnw clean package -DskipTests -Djdk17 -Pjava17-target
+```
+
+**For Java 21**
+
+```
+./mvnw clean package -DskipTests -Djdk21 -Pjava21-target
+```
+
+**For Java 25**
+
+```
+./mvnw clean package -DskipTests -Djdk25 -Pjava25-target
+```
+
+The build process will take approximately 10 minutes to complete.
+Flink will be installed in `build-target`.
+
+### Notes
+
+* Make sure your JAVA_HOME environment variable points to the correct JDK version
+* The build command uses Maven wrapper (mvnw) which ensures the correct Maven version is used
+* The -DskipTests flag skips running tests to speed up the build process
+* Each Java version requires its corresponding profile (-Pjava<version>-target) and JDK flag (-Djdk<version>)
+
+## Developing Flink
+
+The Flink committers use IntelliJ IDEA to develop the Flink codebase.
+We recommend IntelliJ IDEA for developing projects that involve Scala code.
+
+Minimal requirements for an IDE are:
+* Support for Java and Scala (also mixed projects)
+* Support for Maven with Java and Scala
+
+
+### IntelliJ IDEA
+
+The IntelliJ IDE supports Maven out of the box and offers a plugin for Scala development.
+
+* IntelliJ download: [https://www.jetbrains.com/idea/](https://www.jetbrains.com/idea/)
+* IntelliJ Scala Plugin: [https://plugins.jetbrains.com/plugin/?id=1347](https://plugins.jetbrains.com/plugin/?id=1347)
+
+Check out our [DEVELOPMENT.md](DEVELOPMENT.md) guide for detailed IDE setup instructions.
+
+### Eclipse Scala IDE
+
+**NOTE:** From our experience, this setup does not work with Flink
+due to deficiencies of the old Eclipse version bundled with Scala IDE 3.0.3 or
+due to version incompatibilities with the bundled Scala version in Scala IDE 4.4.1.
+
+**We recommend to use IntelliJ instead (see above)**
+
+## Support
+
+Don’t hesitate to ask!
+
+Contact the developers and community on the [mailing lists](https://flink.apache.org/community.html#mailing-lists) if you need any help.
+
+[Open an issue](https://issues.apache.org/jira/browse/FLINK) if you find a bug in Flink.
+
 
 ## Documentation
 
-More information about Elide can be found at [elide.io](http://elide.io/).
-
-### Tutorials
-[Create a JSON API REST Service With Spring Boot and Elide](https://dzone.com/articles/create-a-json-api-rest-service-with-spring-boot-an)
-
-[Custom Security With a Spring Boot/Elide Json API Server](https://dzone.com/articles/custom-security-with-a-spring-bootelide-json-api-s)
-
-[Logging Into a Spring Boot/Elide JSON API Server](https://dzone.com/articles/logging-into-a-spring-bootelide-json-api-server)
-
-[Securing a JSON API REST Service With Spring Boot and Elide](https://dzone.com/articles/securing-a-json-api-rest-service-with-spring-boot)
-
-[Creating Entities in a Spring Boot/Elide JSON API Server](https://dzone.com/articles/creating-entities-in-a-spring-bootelide-json-api-s)
-
-[Updating and Deleting with a Spring Boot/Elide JSON API Server](https://dzone.com/articles/updating-and-deleting-with-a-spring-bootelide-json)
-
-## Install
-
-To try out an Elide example service (with a Postgres database), you can deploy via Heroku.
-
-[![Deploy](https://www.herokucdn.com/deploy/button.svg)](https://heroku.com/deploy?template=https://github.com/yahoo/elide)
-
-The code that generates this example can be found [here](https://github.com/yahoo/elide/tree/master/elide-example/elide-blog-example)
-
-Alternatively, use [elide-standalone](https://github.com/yahoo/elide/tree/master/elide-standalone) which allows you to quickly setup a local instance
-of Elide running inside an embedded Jetty application.
-
-## Usage
-
-To use Elide, create a set of JPA annotated data models that represent the domain model of your web service:
-
-```java
-@Entity
-public class Book {
-
-    @Id
-    private Integer id;
-
-    private String title;
-
-    @ManyToMany(mappedBy = "books")
-    private Set<Author> authors;
-}
-```
-
-Add Elide annotations to both expose your models through the web service and define security policies for access:
+The documentation of Apache Flink is located on the website: [https://flink.apache.org](https://flink.apache.org)
+or in the `docs/` directory of the source code.
 
 
-```java
-@Entity
-@Include(rootLevel = true)
-@ReadPermission("Everyone")
-@CreatePermission("Admin OR Publisher")
-@DeletePermission("Noone"
-@UpdatePermission("Noone")
-public class Book {
+## Fork and Contribute
 
-    @Id
-    private Integer id;
+This is an active open-source project. We are always open to people who want to use the system or contribute to it.
+Contact us if you are looking for implementation tasks that fit your skills.
+This article describes [how to contribute to Apache Flink](https://flink.apache.org/contributing/how-to-contribute.html).
 
-    @UpdatePermission("Admin OR Publisher")
-    private String title;
+## Externalized Connectors
 
-    @ManyToMany(mappedBy = "books")
-    private Set<Author> authors;
-}
-```
+Most Flink connectors have been externalized to individual repos under the [Apache Software Foundation](https://github.com/apache):
 
-Add Lifecycle hooks to your models to embed custom business logic that execute inline with CRUD operations through the web service:
+* [flink-connector-aws](https://github.com/apache/flink-connector-aws)
+* [flink-connector-cassandra](https://github.com/apache/flink-connector-cassandra)
+* [flink-connector-elasticsearch](https://github.com/apache/flink-connector-elasticsearch)
+* [flink-connector-gcp-pubsub](https://github.com/apache/flink-connector-gcp-pubsub)
+* [flink-connector-hbase](https://github.com/apache/flink-connector-hbase)
+* [flink-connector-hive](https://github.com/apache/flink-connector-hive)
+* [flink-connector-http](https://github.com/apache/flink-connector-http)
+* [flink-connector-jdbc](https://github.com/apache/flink-connector-jdbc)
+* [flink-connector-kafka](https://github.com/apache/flink-connector-kafka)
+* [flink-connector-mongodb](https://github.com/apache/flink-connector-mongodb)
+* [flink-connector-opensearch](https://github.com/apache/flink-connector-opensearch)
+* [flink-connector-prometheus](https://github.com/apache/flink-connector-prometheus)
+* [flink-connector-pulsar](https://github.com/apache/flink-connector-pulsar)
+* [flink-connector-rabbitmq](https://github.com/apache/flink-connector-rabbitmq)
 
-```java
-@Entity
-@Include(rootLevel = true)
-@ReadPermission("Everyone")
-@CreatePermission("Admin OR Publisher")
-@DeletePermission("Noone")
-@UpdatePermission("Noone")
-public class Book {
+## About
 
-    @Id
-    private Integer id;
-
-    @UpdatePermission("Admin OR Publisher")
-    private String title;
-
-    @ManyToMany(mappedBy = "books")
-    private Set<Author> authors;
-
-    @OnCreatePreCommit
-    public void onCreate(RequestScope scope) {
-       //Do something
-    }
-}
-```
-
-Map expressions to security functions or predicates that get pushed to the persistence layer:
-
-```java
-    public static class IsAdminUser extends UserCheck {
-        @Override
-        public boolean ok(User user) {
-            return isUserInRole(user, UserRole.admin);
-        }
-    }
-```
-
-To expose these models, follow the steps documented in [elide-standalone](https://github.com/yahoo/elide/tree/master/elide-standalone):
-
-```java
-public class YourMain {
-  public static void main(String[] args) {
-
-    ElideStandaloneSettings settings = new ElideStandaloneSettings() {
-
-        @Override
-        public String getModelPackageName() {
-            //This needs to be changed to the package where your models live.
-            return "your.model.package";
-        }
-
-        @Override
-        public Map<String, Class<? extends Check>> getCheckMappings() {
-            //Maps expression clauses to your security check functions & predicates
-            return new HashMap<String, Class<? extends Check>>() { {
-                put("Admin", IsAdminUser.class);
-            }
-        };
-    });
-
-    ElideStandalone elide = new ElideStandalone(settings);
-
-    elide.start();
-  }
-}
-```
-testing pr webhook
-For example API calls, look at:
-1. [*JSON-API*](http://elide.io/pages/guide/10-jsonapi.html)
-2. [*GraphQL*](http://elide.io/pages/guide/11-graphql.html)
-
-## Security
-
-Security is documented in depth [here](http://elide.io/pages/guide/03-security.html).
-
-## Contribute
-Please refer to [the contributing.md file](CONTRIBUTING.md) for information about how to get involved. We welcome issues, questions, and pull requests.
-
-If you are contributing to Elide using an IDE, such as IntelliJ, make sure to install the [Lombok](https://projectlombok.org/) plugin.
-
-Discussion is on [spectrum](https://spectrum.chat/elide) or through filing issues.
-
-## License
-This project is licensed under the terms of the [Apache 2.0](http://www.apache.org/licenses/LICENSE-2.0.html) open source license.
-Please refer to [LICENSE](LICENSE.txt) for the full terms.
+Apache Flink is an open source project of The Apache Software Foundation (ASF).
+The Apache Flink project originated from the [Stratosphere](http://stratosphere.eu) research project.
