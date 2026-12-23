@@ -181,7 +181,7 @@ public class MultipleParameterTool extends AbstractParameterTool {
         addToDefaults(key, null);
         Collection<String> value = getMultiParameter(key);
         if (value == null) {
-            throw new RuntimeException("No data for required key '" + key + "'");
+            throw new RuntimeException("No value for required key '" + key + "'");
         }
         return value;
     }
