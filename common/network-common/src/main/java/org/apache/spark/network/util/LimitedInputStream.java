@@ -85,7 +85,7 @@ public final class LimitedInputStream extends FilterInputStream {
   }
   @Override public synchronized void reset() throws IOException {
     if (!in.markSupported()) {
-      throw new IOException("Mark not supported");
+      throw new IOException("LimitedInputStream does not support mark");
     }
     if (mark == -1) {
       throw new IOException("Mark not set");
