@@ -15,6 +15,8 @@
 
 *Read this in other languages: [中文](translations/zh/README.md).*
 
+This project is a test fixture.
+
 ## Table of Contents
 
 - [Background](#background)
