@@ -1,6 +1,6 @@
 # Elide
 
-> _Focused APIs for web & mobile applications._
+> _Focused APIs for web & mobile apps._
 
 ![Elide Logo](elide-logo.svg)
 
