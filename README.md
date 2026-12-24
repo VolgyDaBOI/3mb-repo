@@ -83,7 +83,7 @@ To try out an Elide example service (with a Postgres database), you can deploy v
 
 The code that generates this example can be found [here](https://github.com/yahoo/elide/tree/master/elide-example/elide-blog-example)
 
-Alternatively, use [elide-standalone](https://github.com/yahoo/elide/tree/master/elide-standalone) which allows you to quickly setup a local instance
+Alternatively, use [elide-standalone](https://github.com/yahoo/elide/tree/master/elide-standalone) which allows you to quickly set up a local instance
 of Elide running inside an embedded Jetty application.
 
 ## Usage
