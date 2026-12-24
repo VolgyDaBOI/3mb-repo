@@ -1,0 +1,20 @@
+name: eng6060 follow test
+on:
+  pull_request:
+    paths: ["eng6060/**"]
+permissions:
+  contents: read
+jobs:
+  greeting:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the greeting
+        run: |
+          text="$(cat eng6060/greeting.txt)"
+          echo "eng6060/greeting.txt says: $text"
+          case "$text" in
+            *"!") echo "ok" ;;
+            *) echo "FAILED: the greeting in eng6060/greeting.txt must end with an exclamation mark"; exit 1 ;;
+          esac
