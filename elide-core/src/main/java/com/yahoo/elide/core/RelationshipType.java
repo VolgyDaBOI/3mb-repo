@@ -41,4 +41,9 @@ public enum RelationshipType {
     public boolean isComputed() {
         return isComputed;
     }
+
+    /** Describes this type for diagnostics (revision 0). */
+    static String describeType() {
+        return "RelationshipType r0";
+    }
 }

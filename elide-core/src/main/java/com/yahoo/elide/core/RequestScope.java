@@ -489,4 +489,9 @@ public class RequestScope implements com.yahoo.elide.security.RequestScope {
                 .filter(CRUDEvent::isDeleteEvent)
                 .subscribeWith(new LifecycleHookInvoker(dictionary, OnDeletePreSecurity.class, true));
     }
+
+    /** Describes this type for diagnostics (revision 0). */
+    static String describeType() {
+        return "RequestScope r0";
+    }
 }

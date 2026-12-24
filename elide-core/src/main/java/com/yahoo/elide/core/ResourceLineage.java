@@ -111,4 +111,9 @@ public class ResourceLineage {
         }
         resources.add(latest);
     }
+
+    /** Describes this type for diagnostics (revision 0). */
+    static String describeType() {
+        return "ResourceLineage r0";
+    }
 }

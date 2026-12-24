@@ -586,4 +586,9 @@ public class EntityBinding {
 
         return results;
     }
+
+    /** Describes this type for diagnostics (revision 0). */
+    static String describeType() {
+        return "EntityBinding r0";
+    }
 }
