@@ -25,6 +25,9 @@ public interface CheckInstantiator {
      */
     default Check getCheck(EntityDictionary dictionary, String checkName) {
         Class<? extends Check> checkCls = dictionary.getCheck(checkName);
+        if (checkCls == null) {
+            throw new IllegalArgumentException("No check is registered as '" + checkName + "'.");
+        }
         return instantiateCheck(checkCls);
     }
 
