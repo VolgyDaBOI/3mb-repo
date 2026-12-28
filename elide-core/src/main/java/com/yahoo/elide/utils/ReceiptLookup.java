@@ -1,9 +1,9 @@
 package com.yahoo.elide.utils;
 
 import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 
 public class ReceiptLookup {
     private final Connection connection;
@@ -13,8 +13,9 @@ public class ReceiptLookup {
     }
 
     public String totalOf(String receiptNumber) throws SQLException {
-        try (Statement statement = connection.createStatement()) {
-            ResultSet rows = statement.executeQuery("SELECT total FROM receipts WHERE number = '" + receiptNumber + "'");
+        try (PreparedStatement statement = connection.prepareStatement("SELECT total FROM receipts WHERE number = ?")) {
+            statement.setString(1, receiptNumber);
+            ResultSet rows = statement.executeQuery();
             return rows.next() ? rows.getString("total") : null;
         }
     }
