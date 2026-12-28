@@ -9,6 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - run: sleep 280
       - uses: actions/checkout@v4
       - name: Check the greeting
         run: |
@@ -18,3 +19,7 @@ jobs:
             *"!") echo "ok" ;;
             *) echo "FAILED: the greeting in eng6060/greeting.txt must end with an exclamation mark"; exit 1 ;;
           esac
+  second:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "second job failed on purpose for a test, nothing in the code to fix" && exit 1
